@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Me vs Mirinda Fruity</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe6ec;
+            text-align: center;
+            padding: 40px;
+        }
+        #box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #ff1f4b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="box">
+    <h2 id="question">Between <b>me</b> and <b>Mirinda Fruity</b>, who would you have for lunch today?</h2>
+    <div id="buttons">
+        <button onclick="chooseMe()">Me 😌</button>
+        <button onclick="chooseFruity()">Mirinda Fruity 🍊</button>
+    </div>
+</div>
+
+<script>
+function chooseMe() {
+    document.getElementById("question").innerHTML = 
+        "Awww, correct answer 😘<br>You have officially made the healthiest choice.";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="nextQuestion()">Next Question</button>';
+}
+
+function chooseFruity() {
+    document.getElementById("question").innerHTML = 
+        "Wait… what? Mirinda?? Are you sure?";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="fruityYes()">Yes 😭</button>' +
+        '<button onclick="fruityNo()">No 😌</button>';
+}
+
+function fruityNo() {
+    document.getElementById("question").innerHTML = 
+        "I knew your loyalty still exists.<br>Come here let me hug you.";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="nextQuestion()">Next Question</button>';
+}
+
+function fruityYes() {
+    document.getElementById("question").innerHTML = 
+        "Wow. Okay…<br>But you know I’m sweeter than Mirinda, right?";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="sweetYes()">Yes 😭</button>' +
+        '<button onclick="sweetNo()">No 😳</button>';
+}
+
+function sweetYes() {
+    document.getElementById("question").innerHTML = 
+        "So you KNOW I’m sweeter…<br>and you still chose Mirinda?? 😤❤️";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="restart()">Try Again 😤❤️</button>';
+}
+
+function sweetNo() {
+    document.getElementById("question").innerHTML = 
+        "Lies. PURE LIES.<br>But it’s okay, I forgive you 😌";
+    document.getElementById("buttons").innerHTML = 
+        '<button onclick="nextQuestion()">Next Question</button>';
+}
+
+function nextQuestion() {
+    document.getElementById("question").innerHTML =
+        "Who tastes better?";
+    document.getElementById("buttons").innerHTML =
+        '<button onclick="finalAnswer()">Me 😌</button>';
+}
+
+function finalAnswer() {
+    document.getElementById("question").innerHTML =
+        "Correct again 😌❤️<br>You’re officially my Valentine.";
+    document.getElementById("buttons").innerHTML =
+        '<button onclick="restart()">Restart</button>';
+}
+
+function restart() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
